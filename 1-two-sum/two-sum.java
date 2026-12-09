@@ -10,6 +10,6 @@ class Solution {
                 return new int[]{i,map.get(rem)};
             }
         }
-        return new int[2];
+        return new int[0];
     }
 }
