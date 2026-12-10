@@ -4,25 +4,23 @@ class Solution {
         Arrays.sort(nums);
         List<List<Integer>>res=new ArrayList<>();
         for(int i=0;i<n-2;i++){
-            if(i!=0 && nums[i]==nums[i-1])
-                continue;
-            if(nums[i]>0)
-                break;
-            int left=i+1,right=n-1;
-            while(left<right){
-                int sum=nums[i]+nums[left]+nums[right];
+            if(nums[i]>0)break;
+            if(i>0 && nums[i]==nums[i-1]) continue;
+            int j=i+1, k=n-1;
+            while(j<k){
+                int sum=nums[i]+nums[j]+nums[k];
                 if(sum==0){
-                    res.add(Arrays.asList(nums[i],nums[left],nums[right]));
-                    left++;
-                    right--;
-                    while(left<right && nums[left-1]==nums[left])left++;
-                    while(left<right && nums[right+1]==nums[right])right--;
+                    res.add(Arrays.asList(nums[i],nums[j],nums[k]));
+                    j++;
+                    k--;
+                    while(j<n && nums[j]==nums[j-1])j++;
+                    while(k>j && nums[k]==nums[k+1])k--;
                 }
                 else if(sum<0){
-                    left++;
+                    j++;
                 }
                 else{
-                    right--;
+                    k--;
                 }
             }
         }
