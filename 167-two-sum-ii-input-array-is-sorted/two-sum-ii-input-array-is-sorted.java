@@ -1,6 +1,5 @@
 class Solution {
     public int[] twoSum(int[] numbers, int target) {
-        int[]res=new int[2];
         int n=numbers.length;
         int left=0,right=n-1;
         while(left<right){
@@ -15,6 +14,6 @@ class Solution {
                 right--;
             }
         }
-        return res;
+        return new int[0];
     }
 }
