@@ -1,30 +1,30 @@
 class Solution {
-    boolean canEat(int speed,int[]piles,int h){
-       int time=0;
-       for(int x:piles){
-        time+=x/speed;
-        if(x%speed!=0)
-            time+=1;
-        if(time>h)
-            return false;
-       }
-       return true;
+    boolean canDo(int[]piles,int mid,int h){
+        int hours=0;
+        for(int p:piles){
+            hours+=p/mid;
+            if(p%mid!=0)
+                hours++;
+            if(hours>h)
+                return false;
+        }
+        return true;
     }
     public int minEatingSpeed(int[] piles, int h) {
-       int left=1;
-       int right=piles[0];
-       for(int x:piles){
-        right=Math.max(right,x);
-       }
-       while(left<right){
-        int mid=left+(right-left)/2;
-        if(canEat(mid,piles,h)){
-            right=mid;
-        }else{
-            left=mid+1;
+        int right=0;
+        int left=1;
+        for(int p:piles){
+            right=Math.max(right,p);
         }
-       }
+        while(left<right){
+            int mid=left+(right-left)/2;
+            if(canDo(piles,mid,h)){
+                right=mid;
+            }
+            else{
+                left=mid+1;
+            }
+        }
         return left;
     }
-       
 }
