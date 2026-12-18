@@ -22,7 +22,7 @@ class Solution {
         merge(left,right);
     }
     ListNode reverse(ListNode head){
-        ListNode prev=null,curr=head;
+        ListNode curr=head,prev=null;
         while(curr!=null){
             ListNode next=curr.next;
             curr.next=prev;
@@ -31,24 +31,16 @@ class Solution {
         }
         return prev;
     }
-    void merge(ListNode list1, ListNode list2){
-        ListNode dummy=new ListNode(0);
-        ListNode curr=dummy;
-        int next=1;
-        while(list1!=null && list2!=null){
-            if(next==1){
-                curr.next=list1;
-                list1=list1.next;
-                next=2;
-            }
-            else{
-                curr.next=list2;
-                list2=list2.next;
-                next=1;
-            }
-            curr=curr.next;
+    void merge(ListNode p1, ListNode p2){
+        ListNode head=p1;
+        while(p2!=null){
+            ListNode p1Next=p1.next;
+            ListNode p2Next=p2.next;
+            p1.next=p2;
+            p2.next=p1Next;
+            p1=p1Next;
+            p2=p2Next;
         }
-        if(list1!=null)curr.next=list1;
-        else if(list2!=null)curr.next=list2;
+        return;
     }
 }
