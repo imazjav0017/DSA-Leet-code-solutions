@@ -24,7 +24,7 @@ class Solution {
             curr=curr.next;
         }
         if(list1!=null) curr.next=list1;
-        if(list2!=null) curr.next=list2;
+        else if(list2!=null) curr.next=list2;
         return dummy.next;
     }
 
