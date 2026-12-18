@@ -10,18 +10,20 @@
  */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        int k=lists.length;
         PriorityQueue<ListNode>pq=new PriorityQueue<>((a,b)->Integer.compare(a.val,b.val));
+        for(ListNode l:lists){
+           if(l!=null){
+             pq.offer(l);
+           }
+        }
         ListNode dummy=new ListNode(0);
         ListNode curr=dummy;
-        for(int i=0;i<k;i++){
-            ListNode x=lists[i];
-            if(x!=null)pq.offer(x);
-        }
         while(!pq.isEmpty()){
-            ListNode x=pq.poll();
-            curr.next=x;
-            if(x.next!=null)pq.offer(x.next);
+            ListNode node=pq.poll();
+            curr.next=node;
+            if(node.next!=null){
+                pq.offer(node.next);
+            }
             curr=curr.next;
         }
         return dummy.next;
