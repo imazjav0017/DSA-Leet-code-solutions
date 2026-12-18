@@ -10,33 +10,32 @@
  */
 class Solution {
     public ListNode reverseKGroup(ListNode head, int k) {
-        ListNode dummy=new ListNode(0);
-        dummy.next=head;
-        ListNode curr=head,prev=dummy;
-        while(true){
-            ListNode kThNode=getKthNode(curr,k);
-            if(kThNode==null)
-                break;
-            ListNode groupNext=kThNode.next;
-            ListNode groupPrev=prev;
-            ListNode start=curr,before=null;
-            for(int i=0;i<k;i++){
-                ListNode next=start.next; //2,3
-                start.next=before;//1->null,2->1
-                before=start;//1,2
-                start=next;//2,3
-            }
-            groupPrev.next=kThNode;
-            curr.next=groupNext;
+       ListNode dummy=new ListNode(0);
+       dummy.next=head;
+       ListNode groupPrev=dummy;
+       while(true){
+        ListNode kth=getKthNode(groupPrev,k);
+        if(kth==null)
+            break;
+        ListNode groupNext=kth.next;
+        ListNode prev=groupNext, curr=groupPrev.next;
+        for(int i=0;i<k;i++){
+            ListNode next=curr.next;
+            curr.next=prev;
             prev=curr;
-            curr=groupNext;
+            curr=next;
         }
-        return dummy.next;
+        ListNode oldStart=groupPrev.next;
+        groupPrev.next=kth;
+        groupPrev=oldStart;
+       }
+       return dummy.next;
     }
-    ListNode getKthNode(ListNode head,int k){
-        for(int i=0;i<k-1 && head!=null;i++){
-            head=head.next;
+    ListNode getKthNode(ListNode curr, int k){
+        while(curr!=null && k>0){
+            curr=curr.next;
+            k--;
         }
-        return head;
+        return curr;
     }
 }
