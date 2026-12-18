@@ -1,34 +1,31 @@
 class Solution {
-    boolean isNumber(String s){
-        return !(s.equals("+") || s.equals("-") || s.equals("*") || s.equals("/"));
+    boolean isOperand(String s){
+        return "+".equals(s) || "-".equals(s) || "*".equals(s) || "/".equals(s);
     }
     public int evalRPN(String[] tokens) {
-      Deque<Integer>stack=new ArrayDeque<>();
-      for(String s: tokens){
-        if(isNumber(s)){
-            stack.push(Integer.parseInt(s));
-        }
-        else{
-            int b=stack.pop();
-            int a=stack.pop();
-            int res=0;
-            switch(s){
-                case "+":
-                    res=a+b;
-                    break;
-                case "-":
-                    res=a-b;
-                    break;
-                case "*":
-                res=a*b;
-                break;
-                case "/":
-                res=a/b;
-                break;
+        Deque<Integer>stack=new ArrayDeque<>();
+        for(String s:tokens){
+            if(!isOperand(s)){
+                stack.push(Integer.parseInt(s));
             }
-            stack.push(res);
+            else{
+                int b=stack.pop(),a=stack.pop();
+                switch(s){
+                    case "+":
+                        stack.push(a+b);
+                        break;
+                    case "-":
+                        stack.push(a-b);
+                        break;
+                    case "*":
+                        stack.push(a*b);
+                        break;
+                    case "/":
+                        stack.push(a/b);
+                        break;
+                }
+            }
         }
-      }
-      return stack.pop();
+        return stack.pop();
     }
 }
