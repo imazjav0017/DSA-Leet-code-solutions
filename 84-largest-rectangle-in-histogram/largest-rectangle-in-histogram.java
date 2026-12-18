@@ -1,18 +1,18 @@
 class Solution {
     public int largestRectangleArea(int[] heights) {
-       int n=heights.length;
-       Deque<Integer>stack=new ArrayDeque<>();
-       int maxArea=0;
-       for(int i=0;i<=n;i++){
-        int h=i<n?heights[i]:-1;
-        while(!stack.isEmpty() && h<heights[stack.peek()]){
-            int h1=heights[stack.pop()];
-            int left=stack.isEmpty()?-1:stack.peek();
-            int length=i-left-1;
-            maxArea=Math.max(maxArea,length*h1);
+        Deque<Integer>stack=new ArrayDeque<>();
+        int max=0;
+        int n=heights.length;
+        for(int i=0;i<=n;i++){
+            int h=i==n?-1:heights[i];
+            while(!stack.isEmpty() && heights[stack.peek()]>h){
+                int idx=stack.pop();
+                int prev=stack.isEmpty()?-1:stack.peek();
+                int area=heights[idx]*(i-prev-1);
+                max=Math.max(max,area);
+            }
+            stack.push(i);
         }
-        if(i<n)stack.push(i);
-       }
-       return maxArea;
+        return max;
     }
 }
