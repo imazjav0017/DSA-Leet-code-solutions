@@ -1,22 +1,22 @@
 class Solution {
     public int carFleet(int target, int[] position, int[] speed) {
-     int n=position.length;
-     int[][]cars=new int[n][2];
-     for(int i=0;i<n;i++){
-        cars[i][0]=position[i];
-        cars[i][1]=speed[i];
-     }
-     Arrays.sort(cars,(a,b)->Integer.compare(b[0],a[0]));
-     int fleets=0;
-     double prevTime=0.0;
-     for(int[] car:cars){
-        int pos=car[0],spd=car[1];
-        double time=(double)(target-pos)/spd;
-        if(time>prevTime){
-            fleets++;
-            prevTime=time;
+        int[][]cars=new int[position.length][2];
+        int n=position.length;
+        for(int i=0;i<n;i++){
+            cars[i][0]=position[i];
+            cars[i][1]=speed[i];
         }
-     }
-     return fleets;  
+        Arrays.sort(cars,(a,b)->Integer.compare(b[0],a[0]));
+        double prevTime=0.0;
+        int fleet=0;
+        for(int i=0;i<n;i++){
+            int dist=target-cars[i][0];
+            double time=(double)dist/cars[i][1];
+            if(time>prevTime){
+                fleet++;
+                prevTime=time;
+            }
+        }
+        return fleet;
     }
 }
