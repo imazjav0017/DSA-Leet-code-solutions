@@ -21,13 +21,11 @@ class LRUCache {
     }
     
     public int get(int key) {
-        if(map.containsKey(key)){
             Node node=map.get(key);
+            if(node==null) return -1;
             remove(node);
             insert(node);
             return node.val;
-        }
-        return -1;
     }
     
     public void put(int key, int value) {
