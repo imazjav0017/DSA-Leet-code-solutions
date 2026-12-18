@@ -1,15 +1,16 @@
-class LRUCache {
-    class Node{
-        int key,value;
-        Node prev,next;
-        Node(int key,int value){
-            this.key=key;
-            this.value=value;
-        }
+class Node{
+    int val,key;
+    Node next;
+    Node prev;
+    Node(int key, int val){
+        this.key=key;
+        this.val=val;
     }
-    Map<Integer,Node>map;
-    Node left,right;
+}
+class LRUCache {
     int capacity;
+    Node left,right;
+    Map<Integer,Node>map;
     public LRUCache(int capacity) {
         map=new HashMap<>();
         this.capacity=capacity;
@@ -20,31 +21,31 @@ class LRUCache {
     }
     
     public int get(int key) {
-        Node node=map.get(key);
-        if(node==null)
-            return -1;
-        remove(node);
-        insert(node);
-        return node.value;
+        if(map.containsKey(key)){
+            Node node=map.get(key);
+            remove(node);
+            insert(node);
+            return node.val;
+        }
+        return -1;
     }
     
     public void put(int key, int value) {
         if(map.containsKey(key)){
             Node node=map.get(key);
-            node.value=value;
+            node.val=value;
             remove(node);
             insert(node);
-            return;
         }
         else{
             Node node=new Node(key,value);
-            map.put(key,node);
-            insert(node);
-            if(map.size()>capacity){
-                Node lru=left.next;
-                remove(lru);
-                map.remove(lru.key);
-            }
+        map.put(key,node);
+        insert(node);
+        if(map.size()>capacity){
+            Node lru=left.next;
+            map.remove(lru.key);
+            remove(lru);
+        }
         }
     }
     void remove(Node node){
@@ -56,8 +57,8 @@ class LRUCache {
     void insert(Node node){
         Node prev=right.prev;
         prev.next=node;
-        node.prev=prev;
         node.next=right;
+        node.prev=prev;
         right.prev=node;
     }
 }
