@@ -1,24 +1,22 @@
 class Solution {
     public int sumSubarrayMins(int[] arr) {
-        int n=arr.length;
-        long res=0;
-        long MOD=(long)Math.pow(10,9)+7;
+        long sum=0;
+        long MOD=1000000007;
         Deque<Integer>stack=new ArrayDeque<>();
-        for(int i=0;i<=n;i++){
-            int value=i==n?Integer.MIN_VALUE:arr[i];
-            while(!stack.isEmpty() && value<arr[stack.peek()]){
-                int idx=stack.pop();
-                int left=stack.isEmpty()?-1:stack.peek();
+        for(int i=0;i<=arr.length;i++){
+            int num=i==arr.length?-1:arr[i];
+            while(!stack.isEmpty() && num<arr[stack.peek()]){
+                int removed=stack.pop();
                 int right=i;
-                long leftChoices=(long)idx-left;
-                long rightChoices=(long)right-idx;
-                long contribution=arr[idx]*leftChoices*rightChoices;
-                res=res+contribution;
-                res=res%MOD;
+                int left=stack.isEmpty()?-1:stack.peek();
+                long lc=(long)removed-left;
+                long rc=(long)right-removed;
+                long contribution=arr[removed]*lc*rc; 
+               sum+=contribution;
+               sum=sum%MOD;
             }
-            if(i<n)
-                stack.push(i);
+            if(i<arr.length)stack.push(i);
         }
-        return (int)res;
+        return (int)sum;
     }
 }
