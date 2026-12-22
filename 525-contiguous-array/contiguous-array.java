@@ -1,18 +1,20 @@
 class Solution {
     public int findMaxLength(int[] nums) {
-        Map<Integer,Integer>firstSeen=new HashMap<>();
-        firstSeen.put(0,-1);
+        int n=nums.length;
+        Map<Integer,Integer>map=new HashMap<>();
+        map.put(0,-1);
         int balance=0;
         int maxLen=0;
-        for(int i=0;i<nums.length;i++){
+        for(int i=0;i<n;i++){
             balance+=nums[i]==0?-1:1;
-            if(firstSeen.containsKey(balance)){
-                maxLen=Math.max(maxLen,i-firstSeen.get(balance));
+            if(map.containsKey(balance)){
+                maxLen=Math.max(maxLen,i-map.get(balance));
             }
             else{
-                firstSeen.put(balance,i);
+                map.put(balance,i);
             }
         }
         return maxLen;
+
     }
 }
