@@ -1,46 +1,42 @@
 class Solution {
     public int mostBooked(int n, int[][] meetings) {
+        int[]count=new int[n];
         Arrays.sort(meetings,(a,b)->Integer.compare(a[0],b[0]));
+        //arr[0,1]=>0->endTime, roomId
+        PriorityQueue<long[]>busy=new PriorityQueue<>((a,b)->{
+            if(a[0]==b[0]){
+                return Long.compare(a[1],b[1]);
+            }
+            return Long.compare(a[0],b[0]);
+        });
         PriorityQueue<Integer>freeRooms=new PriorityQueue<>();
         for(int i=0;i<n;i++){
             freeRooms.offer(i);
         }
-        PriorityQueue<long[]>busyRooms=new PriorityQueue<>((a,b)->{
-            if(a[0]!=b[0]){
-                return Long.compare(a[0],b[0]);
-            }
-            return Long.compare(a[1],b[1]);
-        });
-        int[]count=new int[n];
         for(int[]meeting:meetings){
-            long start=meeting[0],end=meeting[1];
-            long duration=end-start;
-            while(!busyRooms.isEmpty() && busyRooms.peek()[0]<=start){
-                long[]finished=busyRooms.poll();
-                freeRooms.offer((int)finished[1]);
+            while(!busy.isEmpty() && meeting[0]>=busy.peek()[0]){
+                freeRooms.offer((int)busy.poll()[1]);
             }
-            int room;
-            long newEnd;
-            if(!freeRooms.isEmpty()){
-                room=freeRooms.poll();
-                newEnd=end;
+            long[]nextRoom=new long[2];
+            if(freeRooms.isEmpty()){
+                long[]next=busy.poll();
+                nextRoom[0]=next[0]+(meeting[1]-meeting[0]);
+                nextRoom[1]=next[1];
             }
             else{
-                long earliest[]=busyRooms.poll();
-                long availableTime=earliest[0];
-                room=(int)earliest[1];
-                newEnd=availableTime+duration;
+                nextRoom[1]=(long)freeRooms.poll();
+                nextRoom[0]=(long)meeting[1];
             }
-            busyRooms.offer(new long[]{newEnd,room});
-            count[room]++;
+            count[(int)nextRoom[1]]++;
+            busy.offer(nextRoom);
         }
-        int answer=0;
-        for(int room=1;room<n;room++){
-            if(count[room]>count[answer]){
-                answer=room;
+        int maxRoomCount=0,maxRoom=0;
+        for(int i=0;i<n;i++){
+            if(count[i]>maxRoomCount){
+                maxRoomCount=count[i];
+                maxRoom=i;
             }
         }
-        return answer;
-
+        return maxRoom;
     }
 }
