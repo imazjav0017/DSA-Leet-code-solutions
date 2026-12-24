@@ -1,4 +1,6 @@
 class Solution {
+    /**
+    1,10 , 2,3,, 3,4 */
     public int findMinArrowShots(int[][] points) {
         Arrays.sort(points,(a,b)->Integer.compare(a[1],b[1]));
         int prevEnd=points[0][1];
