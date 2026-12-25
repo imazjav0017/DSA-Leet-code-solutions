@@ -1,8 +1,8 @@
 class Solution {
-    void swap(int[]nums,int a,int b){
-        int temp=nums[a];
-        nums[a]=nums[b];
-        nums[b]=temp;
+    void swap(int[]nums,int i, int j){
+        int temp=nums[i];
+        nums[i]=nums[j];
+        nums[j]=temp;
     }
     public void sortColors(int[] nums) {
         int n=nums.length;
@@ -13,10 +13,11 @@ class Solution {
                 left++;
                 mid++;
             }
-            else if(nums[mid]==1)
+            else if(nums[mid]==1){
                 mid++;
+            }
             else{
-                swap(nums,right,mid);
+                swap(nums,mid,right);
                 right--;
             }
         }
