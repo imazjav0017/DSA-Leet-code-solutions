@@ -1,8 +1,9 @@
 class MedianFinder {
-    PriorityQueue<Integer> small,large;
+    PriorityQueue<Integer>large;
+    PriorityQueue<Integer>small;
     public MedianFinder() {
-        small=new PriorityQueue<>(Collections.reverseOrder());
         large=new PriorityQueue<>();
+        small=new PriorityQueue<>(Collections.reverseOrder());
     }
     
     public void addNum(int num) {
@@ -14,11 +15,11 @@ class MedianFinder {
     }
     
     public double findMedian() {
-        if(small.size()>large.size()){
-            return small.peek();
+        if(small.size()==large.size()){
+            return (double)(small.peek()+large.peek())/2.0;
         }
         else{
-            return ((double)small.peek()+large.peek())/2;
+            return (double)small.peek();
         }
     }
 }
