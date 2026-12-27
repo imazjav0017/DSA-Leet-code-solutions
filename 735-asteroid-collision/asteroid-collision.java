@@ -1,26 +1,29 @@
 class Solution {
     public int[] asteroidCollision(int[] asteroids) {
         Deque<Integer>stack=new ArrayDeque<>();
-        for(int i=0;i<asteroids.length;i++){
-            int current=asteroids[i];
+        int n=asteroids.length;
+        for(int i=0;i<n;i++){
             boolean isAlive=true;
-            while(isAlive && !stack.isEmpty() && stack.peek()>0 && current<0){
-                if(stack.peek()<Math.abs(current)){
+            while(!stack.isEmpty() && isAlive && stack.peek()>0 && asteroids[i]<0){
+                if(Math.abs(asteroids[i])>stack.peek()){
                     stack.pop();
                 }
-                else {
+                else if(Math.abs(asteroids[i])==stack.peek()){
+                    stack.pop();
                     isAlive=false;
-                    if(stack.peek()==Math.abs(current))
-                        stack.pop();
+                }
+                else{
+                    isAlive=false;
                 }
             }
-            if(isAlive)
-                stack.push(current);
+            if(isAlive){
+                stack.push(asteroids[i]);
+            }
         }
         int[]res=new int[stack.size()];
-        int idx=0;
+        int i=0;
         while(!stack.isEmpty()){
-            res[idx++]=stack.removeLast();
+            res[i++]=stack.removeLast();
         }
         return res;
     }
