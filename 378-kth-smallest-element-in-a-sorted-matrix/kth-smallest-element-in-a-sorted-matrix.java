@@ -1,15 +1,16 @@
 class Solution {
     boolean canDo(int[][]matrix,int mid,int k){
-        int c=0;
-        int row=matrix.length-1,col=0;
-        while(row>=0 && col<matrix.length){
-            if(matrix[row][col]<=mid){
-                c+=row+1;
-                if(c>=k)return true;
-                col++;
+        int r=matrix.length-1,c=0;
+        int count=0;
+        while(r>=0 && c<matrix.length){
+            if(mid>=matrix[r][c]){
+                count+=r+1;
+                c++;
+                if(count>=k)
+                    return true;
             }
             else{
-                row--;
+                r--;
             }
         }
         return false;
@@ -21,7 +22,9 @@ class Solution {
             if(canDo(matrix,mid,k)){
                 right=mid;
             }
-            else left=mid+1;
+            else{
+                left=mid+1;
+            }
         }
         return left;
     }
