@@ -1,31 +1,33 @@
 class Solution {
     public List<String> findAllRecipes(String[] recipes, List<List<String>> ingredients, String[] supplies) {
-        Map<String,Integer>indegrees=new HashMap<>();
         Map<String,List<String>>graph=new HashMap<>();
-        for(int i=0;i<recipes.length;i++){
-            List<String>ingList=ingredients.get(i);
+        Map<String,Integer>indegree=new HashMap<>();
+        int n=recipes.length;
+        for(int i=0;i<n;i++){
             String recipe=recipes[i];
-            indegrees.put(recipe,ingList.size());
-            for(String s:ingList){
-                List<String>list=graph.getOrDefault(s,new ArrayList<>());
-                list.add(recipe);
-                graph.put(s,list);
+            List<String>ings=ingredients.get(i);
+            for(String s:ings){
+                List<String>recs=graph.getOrDefault(s,new ArrayList<>());
+                recs.add(recipe);
+                graph.put(s,recs);
             }
+            indegree.put(recipe,ings.size());
         }
         Queue<String>q=new ArrayDeque<>();
-        for(String s:supplies){
+        for(String s: supplies){
             q.offer(s);
         }
         List<String>res=new ArrayList<>();
         while(!q.isEmpty()){
-            String s=q.poll();
-            if(indegrees.containsKey(s)){
-                res.add(s);
+            String ready=q.poll();
+            if(indegree.containsKey(ready)){
+                res.add(ready);
             }
-            for(String next:graph.getOrDefault(s,new ArrayList<>())){
-                indegrees.put(next,indegrees.get(next)-1);
-                if(indegrees.get(next)==0){
-                    q.offer(next);
+            List<String>recs=graph.getOrDefault(ready,new ArrayList<>());
+            for(String s:recs){
+                indegree.put(s,indegree.get(s)-1);
+                if(indegree.get(s)==0){
+                    q.offer(s);
                 }
             }
         }
