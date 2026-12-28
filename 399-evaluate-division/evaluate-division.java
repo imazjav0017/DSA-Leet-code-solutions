@@ -1,53 +1,47 @@
 class Solution {
-
-    static class Edge {
+    class Edge{
         String node;
         double weight;
-
-        Edge(String node, double weight) {
-            this.node = node;
-            this.weight = weight;
+        Edge(String node,double weight){
+            this.node=node;
+            this.weight=weight;
         }
     }
-    double dfs(String current,String target, Map<String,List<Edge>>graph,Set<String>visited, double product){
-        if(current.equals(target)){
-            return product;
-        }
-        visited.add(current);
-        for(Edge edge: graph.get(current)){
-            if(!visited.contains(edge.node)){
-                double result=dfs(edge.node,target,graph,visited,product*edge.weight);
-                if(result!=-1.0)
-                    return result;
-            }
+    double dfs(Map<String,List<Edge>> graph,String src,String dest, Set<String>visited, double prod){
+        if(src.equals(dest))
+            return prod;
+        visited.add(src);
+        for(Edge e:graph.get(src)){
+            if(visited.contains(e.node))
+                continue;
+            double res=dfs(graph,e.node,dest,visited,prod*e.weight);
+            if(res!=-1.0)
+                return res;
         }
         return -1.0;
     }
-    public double[] calcEquation(
-        List<List<String>> equations,
-        double[] values,
-        List<List<String>> queries
-    ) {
+    public double[] calcEquation(List<List<String>> equations, double[] values, List<List<String>> queries) {
         Map<String,List<Edge>>graph=new HashMap<>();
-        for(int i=0;i<equations.size();i++){
-            String a=equations.get(i).get(0);
-            String b=equations.get(i).get(1);
+        int n=equations.size();
+        for(int i=0;i<n;i++){
+            List<String>eq=equations.get(i);
+            String a=eq.get(0),b=eq.get(1);
             double value=values[i];
-            graph.putIfAbsent(a,new ArrayList<>());
-            graph.putIfAbsent(b,new ArrayList<>());
-            graph.get(a).add(new Edge(b,value));
-            graph.get(b).add(new Edge(a,(1/value)));
+            graph.computeIfAbsent(a,x->new ArrayList<>()).add(new Edge(b,value));
+            graph.computeIfAbsent(b,x->new ArrayList<>()).add(new Edge(a,1.0/value));
         }
-        double[]result=new double[queries.size()];
+        double[]res=new double[queries.size()];
         for(int i=0;i<queries.size();i++){
-            String source=queries.get(i).get(0);
-            String target=queries.get(i).get(1);
-            if(!graph.containsKey(source) || !graph.containsKey(target)){
-                result[i]=-1;
+            String src=queries.get(i).get(0),dest=queries.get(i).get(1);
+            if(!graph.containsKey(src) || !graph.containsKey(dest)){
+                res[i]=-1.0;
                 continue;
             }
-            result[i]=dfs(source,target,graph,new HashSet<>(),1.0);
+            else{
+                Set<String>visited=new HashSet<>();
+                res[i]=dfs(graph,src,dest,visited,1.0);
+            }
         }
-        return result;
+        return res;
     }
 }
