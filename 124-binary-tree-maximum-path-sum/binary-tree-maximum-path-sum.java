@@ -20,11 +20,12 @@ class Solution {
             return 0;
         int left=Math.max(0,dfs(root.left));
         int right=Math.max(0,dfs(root.right));
-        max=Math.max(max,left+right+root.val);
+        int sum=root.val+left+right;
+        max=Math.max(max,sum);
         return root.val+Math.max(left,right);
     }
     public int maxPathSum(TreeNode root) {
-        dfs(root);
-        return max;
+       dfs(root);
+       return max;
     }
 }
