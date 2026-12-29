@@ -14,11 +14,9 @@
  * }
  */
 class Solution {
-    //[skip,rob]
     int[] dp(TreeNode root){
-        if(root==null){
+        if(root==null)
             return new int[]{0,0};
-        }
         int[]left=dp(root.left);
         int[]right=dp(root.right);
         int rob=root.val+left[0]+right[0];
