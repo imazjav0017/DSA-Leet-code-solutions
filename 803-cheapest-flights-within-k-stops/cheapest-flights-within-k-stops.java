@@ -5,14 +5,15 @@ class Solution {
         dist[src]=0;
         for(int i=0;i<=k;i++){
             int[]temp=dist.clone();
-            for(int[]flight:flights){
-                int from=flight[0],to=flight[1],cost=flight[2];
-                if(dist[from]!=Integer.MAX_VALUE && dist[from]+cost<temp[to]){
-                    temp[to]=dist[from]+cost;
+            for(int[]edge:flights){
+                int from=edge[0],to=edge[1],weight=edge[2];
+                if(dist[from]!=Integer.MAX_VALUE && dist[from]+weight<temp[to]){
+                    temp[to]=dist[from]+weight;
                 }
             }
             dist=temp;
         }
         return dist[dst]!=Integer.MAX_VALUE?dist[dst]:-1;
+
     }
 }
