@@ -1,12 +1,12 @@
 class Solution {
-    int findParent(int x,int[]parent){
-        if(parent[x]!=x){
-            parent[x]=findParent(parent[x],parent);
+    int findParent(int[]parent,int x){
+        if(x!=parent[x]){
+            parent[x]=findParent(parent,parent[x]);
         }
         return parent[x];
     }
-    boolean union(int a,int b, int[]parent,int[]rank){
-        int pa=findParent(a,parent),pb=findParent(b,parent);
+    boolean union(int a, int b, int[]parent, int[]rank){
+        int pa=findParent(parent,a),pb=findParent(parent,b);
         if(pa==pb)
             return false;
         if(rank[pa]<rank[pb]){
@@ -23,18 +23,18 @@ class Solution {
     }
     public int findCircleNum(int[][] isConnected) {
         int n=isConnected.length;
-        int[]parents=new int[n];
-        int[]ranks=new int[n];
-        for(int i=0;i<n;i++){
-            parents[i]=i;
+       int[]parent=new int[n];
+       int[]rank=new int[n];
+       for(int i=0;i<n;i++){
+        parent[i]=i;
+       }
+       int count=n;
+       for(int i=0;i<n;i++){
+        for(int j=i;j<n;j++){
+            if(isConnected[i][j]==1 && union(i,j,parent,rank))
+                count--;
         }
-        int count=n;
-        for(int i=0;i<n;i++){
-            for(int j=i;j<n;j++){
-                if(isConnected[i][j]==1 && union(i,j,parents,ranks))
-                    count--;
-            }
-        }
-        return count;
+       }
+       return count;
     }
 }
