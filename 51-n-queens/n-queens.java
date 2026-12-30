@@ -1,37 +1,37 @@
 class Solution {
-    List<List<String>> res=new ArrayList<>();
+    List<List<String>>res=new ArrayList<>();
     public List<List<String>> solveNQueens(int n) {
         char[][]board=new char[n][n];
-        for(char[]row:board){
-            Arrays.fill(row,'.');
+        for(char[]b:board){
+            Arrays.fill(b,'.');
         }
         Set<Integer>cols=new HashSet<>();
-        Set<Integer>diag1=new HashSet<>();
+        Set<Integer>diag=new HashSet<>();
         Set<Integer>diag2=new HashSet<>();
-        backtrack(0,board,n,cols,diag1,diag2);
+        backtrack(board,0,cols,diag,diag2);
         return res;
     }
-    void backtrack(int row, char[][]board,int n, Set<Integer>cols, Set<Integer>diag1, Set<Integer>diag2){
-        if(row==n){
-            List<String>solution=new ArrayList<>();
-            for(char[]b:board){
-                solution.add(new String(b));
+    void backtrack(char[][]board,int row,Set<Integer>cols, Set<Integer>diag1, Set<Integer>diag2){
+        if(row==board.length){
+            List<String>rows=new ArrayList<>();
+            for(char[]boardRow:board){
+                rows.add(new String(boardRow));
             }
-            res.add(solution);
+            res.add(rows);
             return;
         }
-        for(int col=0;col<n;col++){
-            if(cols.contains(col) || diag1.contains(row-col) || diag2.contains(row+col))
+        for(int c=0;c<board.length;c++){
+            if(cols.contains(c) || diag1.contains(row+c) || diag2.contains(row-c))
                 continue;
-            board[row][col]='Q';
-            cols.add(col);
-            diag1.add(row-col);
-            diag2.add(row+col);
-            backtrack(row+1,board,n,cols,diag1,diag2);
-            board[row][col]='.';
-            cols.remove(col);
-            diag1.remove(row-col);
-            diag2.remove(row+col);
+            cols.add(c);
+            diag1.add(row+c);
+            diag2.add(row-c);
+            board[row][c]='Q';
+            backtrack(board,row+1,cols,diag1,diag2);
+            cols.remove(c);
+            diag1.remove(row+c);
+            diag2.remove(row-c);
+            board[row][c]='.';
         }
     }
 }
