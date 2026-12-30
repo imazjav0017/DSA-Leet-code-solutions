@@ -14,9 +14,7 @@ class Solution {
         for(int i=start;i<nums.length;i++){
             if(i>start && nums[i]==nums[i-1])continue;
             current.add(nums[i]);
-            remaining-=nums[i];
-            backtrack(nums,remaining,res,current,i+1);
-            remaining+=nums[i];
+            backtrack(nums,remaining-nums[i],res,current,i+1);
             current.remove(current.size()-1);
         }
     }
