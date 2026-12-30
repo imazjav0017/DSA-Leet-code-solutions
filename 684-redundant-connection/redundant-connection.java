@@ -1,20 +1,22 @@
 class Solution {
-    int find(int x,int[]parent){
+    int findParent(int x, int[]parent){
         if(parent[x]!=x){
-            parent[x]=find(parent[x],parent);
+            parent[x]=findParent(parent[x],parent);
         }
         return parent[x];
     }
-    boolean union(int a,int b, int[]parent,int[]rank){
-        int pa=find(a,parent), pb=find(b,parent);
+    boolean union(int a, int b, int[]parent, int[]rank){
+        int pa=findParent(a,parent),pb=findParent(b,parent);
         if(pa==pb)
             return false;
-        if(rank[pa]<rank[pb])
+        if(rank[pa]<rank[pb]){
             parent[pa]=pb;
-        else if(rank[pa]>rank[pb])
+        }
+        else if(rank[pa]>rank[pb]){
             parent[pb]=pa;
+        }
         else{
-            parent[pa]=pb;
+            parent[pb]=pa;
             rank[pa]++;
         }
         return true;
@@ -23,16 +25,16 @@ class Solution {
         int n=edges.length;
         int[]parent=new int[n+1];
         int[]rank=new int[n+1];
-        for(int i=1;i<n+1;i++){
+        int[]ans=new int[2];
+        for(int i=1;i<=n;i++){
             parent[i]=i;
         }
-        int[]last=new int[2];
-        for(int[]e:edges){
-            if(!union(e[0],e[1],parent,rank)){
-                last[0]=e[0];
-                last[1]=e[1];
+        for(int i=0;i<n;i++){
+            if(!union(edges[i][0],edges[i][1],parent,rank)){
+                ans[0]=edges[i][0];
+                ans[1]=edges[i][1];
             }
         }
-        return last;
+        return ans;
     }
 }
