@@ -4,9 +4,8 @@ class Solution {
         for(int num:nums){
             sum+=num;
         }
-        if(sum%2!=0){
+        if(sum%2!=0)
             return false;
-        }
         int target=sum/2;
         boolean[]dp=new boolean[target+1];
         dp[0]=true;
